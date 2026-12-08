@@ -300,6 +300,141 @@ export default function Home() {
   </div>
 </section>
 
+{/* CUSTOMER TESTIMONIAL SECTION */}
+<section className="bg-[#f7f9fc] px-6 py-16 lg:px-14">
+  <div className="mx-auto max-w-[1000px] text-center">
+
+    <div className="mb-3 text-sm font-bold tracking-widest text-green-700">
+      CUSTOMER STORIES
+    </div>
+
+    <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">
+      Better Charging,{" "}
+      <span className="text-green-600">Better Experiences.</span>
+    </h2>
+
+    <div className="mt-10 rounded-[30px] border border-slate-200 bg-white p-8 shadow-lg sm:p-12">
+
+      <div className="text-5xl text-green-500">“</div>
+
+      <p className="mx-auto mt-4 max-w-[700px] text-lg leading-8 text-slate-600">
+        EVNuvora aims to make finding and booking EV charging
+        simple, convenient, and accessible. Join us as we build
+        a smarter charging experience.
+      </p>
+
+      <div className="mt-8">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl text-green-700">
+          ⚡
+        </div>
+
+        <h3 className="mt-3 font-bold text-slate-900">
+          EVNuvora Community
+        </h3>
+
+        <p className="mt-1 text-sm text-slate-500">
+          Brand message · Not a customer review
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{/* JOIN THE GREEN MOVEMENT SECTION */}
+<section
+  id="contact"
+  className="bg-[#f7f9fc] px-6 py-12 lg:px-14"
+>
+  <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[30px] bg-gradient-to-r from-green-800 via-green-700 to-emerald-600 px-7 py-14 text-center text-white shadow-xl sm:px-12">
+
+    <div className="text-sm font-bold tracking-[0.2em] text-green-200">
+      THE FUTURE IS ELECTRIC
+    </div>
+
+    <h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">
+      Join the Green Movement.
+    </h2>
+
+    <p className="mx-auto mt-5 max-w-2xl leading-7 text-green-50">
+      Discover convenient EV charging, connect with charger
+      providers, and help build a cleaner, smarter future.
+    </p>
+
+    <div className="mt-8 flex flex-wrap justify-center gap-4">
+      <a
+        href="/register"
+        className="rounded-full bg-lime-400 px-7 py-3 font-bold text-slate-950 transition hover:bg-lime-300"
+      >
+        Get Started →
+      </a>
+
+      <a
+        href="#chargers"
+        className="rounded-full border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
+      >
+        Explore Chargers
+      </a>
+    </div>
+  </div>
+</section>
+
+{/* FOOTER */}
+<footer className="bg-[#071812] px-6 py-12 text-white lg:px-14">
+  <div className="mx-auto grid max-w-[1440px] gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+    <div>
+      <a href="#" className="text-2xl font-extrabold">
+        <span className="text-green-400">ϟ EV</span>Nuvora
+      </a>
+
+      <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
+        Connecting EV drivers with charging opportunities
+        for a smarter and greener tomorrow.
+      </p>
+    </div>
+
+    <div>
+      <h3 className="font-bold text-green-400">Quick Links</h3>
+      <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+        <a href="#" className="hover:text-green-400">Home</a>
+        <a href="#chargers" className="hover:text-green-400">Find Chargers</a>
+        <a href="#about" className="hover:text-green-400">How It Works</a>
+        <a href="#contact" className="hover:text-green-400">Contact</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 className="font-bold text-green-400">For Providers</h3>
+      <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+        <a href="/register" className="hover:text-green-400">
+          Become a Provider
+        </a>
+        <a href="/login" className="hover:text-green-400">
+          Provider Login
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 className="font-bold text-green-400">Get Started</h3>
+      <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+        <a href="/register" className="hover:text-green-400">
+          Create Account
+        </a>
+        <a href="/login" className="hover:text-green-400">
+          Sign In
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div className="mx-auto mt-10 max-w-[1440px] border-t border-white/10 pt-6 text-center text-sm text-slate-500">
+    © 2026 EVNuvora. All rights reserved.
+  </div>
+</footer>
+
     </main>
   );
 }
