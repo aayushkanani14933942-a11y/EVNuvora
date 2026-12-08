@@ -1,69 +1,305 @@
-import Image from "next/image";
+
+const ArrowIcon = () => (
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+    strokeLinejoin="round">
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+);
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-white">
+
+      {/* HERO SECTION */}
+      <section
+        className="relative min-h-[690px] overflow-hidden rounded-b-[4%] bg-slate-950 bg-cover bg-center text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(2,15,12,0.96) 0%, rgba(2,15,12,0.78) 35%, rgba(2,15,12,0.08) 75%), url('/evnuvora-hero.webp')",
+        }}
+      >
+
+        {/* NAVIGATION */}
+        <nav className="relative z-20 mx-auto flex max-w-[1440px] items-center justify-between px-6 py-6 lg:px-14">
+
+          <a href="#" className="flex items-center gap-2 text-2xl font-extrabold">
+            <span className="text-5xl leading-none text-green-400">ϟ</span>
+            <span>
+              <span className="text-green-400">EV</span>Nuvora
+            </span>
+          </a>
+
+          <div className="hidden items-center gap-8 text-sm font-medium lg:flex">
+            <a href="#" className="rounded-full bg-green-600/50 px-5 py-2 text-green-200">
+              Home
+            </a>
+            <a href="#chargers" className="transition hover:text-green-400">
+              Find Chargers
+            </a>
+            <a href="#providers" className="transition hover:text-green-400">
+              For Providers
+            </a>
+            <a href="#about" className="transition hover:text-green-400">
+              About
+            </a>
+            <a href="#contact" className="transition hover:text-green-400">
+              Contact
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="Toggle theme"
+              className="hidden rounded-full p-3 text-xl hover:bg-white/10 sm:block"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              ☼
+            </button>
+
+            <a href="/login"
+              className="rounded-full border border-white/30 bg-black/20 px-5 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/10">
+              Sign In
+            </a>
+
+            <a href="/register"
+              className="flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-lime-300">
+              Get Started <ArrowIcon />
+            </a>
+          </div>
+        </nav>
+
+        {/* HERO CONTENT */}
+        <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-12 pt-8 lg:px-14 lg:pt-5">
+
+          <div className="max-w-[610px]">
+
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-900/50 px-4 py-2 text-sm backdrop-blur-md">
+              <span className="h-2.5 w-2.5 rounded-full bg-lime-400" />
+              Powering a Greener Tomorrow
+            </div>
+
+            <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-[68px]">
+              <span className="block whitespace-nowrap">
+                Charge Smarter.
+              </span>
+              <span className="block whitespace-nowrap text-green-400">
+              Drive Greener.
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-[480px] text-base leading-7 text-slate-200 sm:text-lg">
+              EVNuvora connects EV drivers with nearby charging
+              stations, while empowering providers to share
+              their chargers.
+            </p>
+
+            {/* CHARGER SEARCH */}
+            <div
+              id="chargers"
+              className="mt-8 flex max-w-[590px] items-center rounded-full bg-white p-2 text-slate-800 shadow-2xl"
             >
-              Learning
-            </a>{" "}
-            center.
+              <span className="pl-3 text-xl">⌕</span>
+
+              <input
+                type="text"
+                placeholder="Search for charging stations..."
+                className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm outline-none placeholder:text-slate-500"
+              />
+
+              <div className="hidden items-center gap-2 border-l border-slate-300 px-4 text-sm text-slate-600 sm:flex">
+                <span>☷</span>
+                All Cities
+              </div>
+
+              <button
+                aria-label="Search chargers"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-600 text-white transition hover:bg-green-700"
+              >
+                <ArrowIcon />
+              </button>
+            </div>
+
+            {/* BENEFITS */}
+            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-sm">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl text-lime-400">ϟ</span>
+                <span>Real-Time<br />Availability</span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="text-3xl text-green-400">♢</span>
+                <span>Secure &<br />Trusted</span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="text-3xl text-green-400">❧</span>
+                <span>A Greener<br />Planet</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      
+{/* HOW IT WORKS SECTION */}
+<section
+  id="about"
+  className="relative overflow-hidden bg-[#f7f9fc] px-6 pb-16 pt-16 lg:px-14"
+>
+  {/* Soft decorative background */}
+  <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-green-100/60 blur-3xl" />
+  <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-emerald-100/60 blur-3xl" />
+
+  <div className="relative mx-auto max-w-[1440px]">
+
+    {/* Section heading */}
+    <div className="text-center">
+      <div className="mb-3 inline-flex items-center gap-3 text-sm font-bold tracking-widest text-slate-700">
+        <span className="h-1 w-8 rounded-full bg-green-600" />
+        HOW IT WORKS
+      </div>
+
+      <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+        Simple. Fast.{" "}
+        <span className="text-green-600">Convenient.</span>
+      </h2>
+    </div>
+
+    {/* Three steps */}
+    <div className="mt-12 grid items-center gap-5 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+
+      {/* FIND */}
+      <div className="flex items-center gap-5 rounded-[28px] border border-white bg-white/90 p-5 shadow-lg shadow-slate-200/50 transition hover:-translate-y-1 hover:shadow-xl">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C7.6 2 4 5.6 4 10c0 5.5 8 12 8 12s8-6.5 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-extrabold text-slate-950">1. Find</h3>
+          <p className="mt-2 text-sm leading-5 text-slate-500">
+            Locate nearby<br />charging stations
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* Connector */}
+      <div className="hidden text-3xl text-green-700 md:block">→</div>
+
+      {/* BOOK */}
+      <div className="flex items-center gap-5 rounded-[28px] border border-white bg-white/90 p-5 shadow-lg shadow-slate-200/50 transition hover:-translate-y-1 hover:shadow-xl">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 10h18M8 14h3v3H8z"/>
+          </svg>
         </div>
-      </main>
+
+        <div>
+          <h3 className="text-xl font-extrabold text-slate-950">2. Book</h3>
+          <p className="mt-2 text-sm leading-5 text-slate-500">
+            Reserve your<br />charging slot
+          </p>
+        </div>
+      </div>
+
+      {/* Connector */}
+      <div className="hidden text-3xl text-slate-400 md:block">→</div>
+
+      {/* CHARGE */}
+      <div className="flex items-center gap-5 rounded-[28px] border border-white bg-white/90 p-5 shadow-lg shadow-slate-200/50 transition hover:-translate-y-1 hover:shadow-xl">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 2h2v6h6V2h2v6a3 3 0 0 1-3 3h-1v11h-2V11h-1a3 3 0 0 1-3-3V2zm12 5h2v6a2 2 0 0 1-2 2h-1v7h-2v-9h3V7z"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-extrabold text-slate-950">3. Charge</h3>
+          <p className="mt-2 text-sm leading-5 text-slate-500">
+            Power up your EV
+          </p>
+        </div>
+      </div>
+
     </div>
+
+    {/* Learn more link */}
+    <div className="mt-8 flex justify-center">
+      <a
+        href="#chargers"
+        className="inline-flex items-center gap-2 font-semibold text-green-800 transition hover:text-green-600"
+      >
+        Learn More <ArrowIcon />
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+{/* OUR IMPACT SECTION */}
+<section className="bg-[#f7f9fc] px-6 pb-16 pt-8 lg:px-14">
+  <div className="mx-auto max-w-[1440px]">
+
+    <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#101d25] via-[#0b171e] to-[#061c17] p-7 text-white shadow-xl sm:p-10">
+
+      {/* Decorative background */}
+      <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-green-500/10 blur-3xl" />
+
+      <div className="relative z-10">
+        <h2 className="text-2xl font-extrabold sm:text-3xl">
+          Our Impact
+        </h2>
+
+        <p className="mt-2 text-sm text-slate-300 sm:text-base">
+          Driving change, one charge at a time.
+        </p>
+
+        {/* Impact metrics */}
+        <div className="mt-9 grid grid-cols-2 gap-7 md:grid-cols-4">
+
+          <div className="text-center">
+            <div className="text-4xl text-lime-400">🚘</div>
+            <h3 className="mt-3 text-3xl font-extrabold">50K+</h3>
+            <p className="mt-1 text-sm text-slate-300">
+              Active EV Drivers
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="text-4xl text-lime-400">⚡</div>
+            <h3 className="mt-3 text-3xl font-extrabold">5K+</h3>
+            <p className="mt-1 text-sm text-slate-300">
+              Charging Stations
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="text-4xl text-lime-400">🌿</div>
+            <h3 className="mt-3 text-3xl font-extrabold">2M+ kg</h3>
+            <p className="mt-1 text-sm text-slate-300">
+              CO₂ Reduced
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="text-4xl text-lime-400">🌐</div>
+            <h3 className="mt-3 text-3xl font-extrabold">100+</h3>
+            <p className="mt-1 text-sm text-slate-300">
+              Cities Covered
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
   );
 }
