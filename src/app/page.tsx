@@ -1,3 +1,4 @@
+import AuthNav from "@/app/auth/auth-nav";
 
 const ArrowIcon = () => (
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
@@ -48,24 +49,8 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              aria-label="Toggle theme"
-              className="hidden rounded-full p-3 text-xl hover:bg-white/10 sm:block"
-            >
-              ☼
-            </button>
+          <AuthNav />
 
-            <a href="/login"
-              className="rounded-full border border-white/30 bg-black/20 px-5 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/10">
-              Sign In
-            </a>
-
-            <a href="/register"
-              className="flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-lime-300">
-              Get Started <ArrowIcon />
-            </a>
-          </div>
         </nav>
 
         {/* HERO CONTENT */}
@@ -78,7 +63,7 @@ export default function Home() {
               Powering a Greener Tomorrow
             </div>
 
-            <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-[68px]">
+            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-[68px]">
               <span className="block whitespace-nowrap">
                 Charge Smarter.
               </span>
@@ -240,6 +225,113 @@ export default function Home() {
   </div>
 </section>
 
+{/* FOR PROVIDERS SECTION */}
+<section
+  id="providers"
+  className="bg-white px-6 py-20 lg:px-14"
+>
+  <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-2">
+
+    {/* LEFT CONTENT */}
+    <div>
+      <div className="mb-4 inline-flex rounded-full bg-green-100 px-4 py-2 text-sm font-bold text-green-800">
+        FOR CHARGER OWNERS
+      </div>
+
+      <h2 className="text-3xl font-extrabold leading-tight text-slate-950 sm:text-5xl">
+        Turn Your Charger Into an{" "}
+        <span className="text-green-600">Opportunity.</span>
+      </h2>
+
+      <p className="mt-6 max-w-xl leading-7 text-slate-600">
+        Share your EV charging station with nearby drivers.
+        Make better use of your charging infrastructure
+        while supporting the growing electric vehicle community.
+      </p>
+
+      <div className="mt-8 space-y-5">
+
+        <div className="flex items-start gap-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-xl text-green-700">⚡</span>
+          <div>
+            <h3 className="font-bold text-slate-900">List Your Charger</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Add your charging station and its details.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-xl text-green-700">🕒</span>
+          <div>
+            <h3 className="font-bold text-slate-900">Manage Availability</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Set your charging availability and pricing.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-xl text-green-700">🌱</span>
+          <div>
+            <h3 className="font-bold text-slate-900">Support Green Mobility</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Help EV drivers access more charging options.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <a
+        href="/signup"
+        className="mt-9 inline-flex items-center gap-3 rounded-full bg-green-600 px-7 py-4 font-bold text-white shadow-lg shadow-green-600/20 transition hover:bg-green-700"
+      >
+        Become a Provider <ArrowIcon />
+      </a>
+    </div>
+
+    {/* RIGHT VISUAL */}
+    <div className="relative">
+      <div className="absolute -inset-5 rounded-[40px] bg-green-100/70 blur-2xl" />
+
+      <div className="relative overflow-hidden rounded-[30px] bg-[#0b1b16] p-8 text-white shadow-2xl sm:p-12">
+        <div className="text-sm font-bold tracking-widest text-green-400">
+          EVNUVORA PROVIDER NETWORK
+        </div>
+
+        <div className="mt-10 flex items-center justify-center">
+          <div className="flex h-36 w-36 items-center justify-center rounded-full border border-green-400/30 bg-green-500/10 text-7xl">
+            ⚡
+          </div>
+        </div>
+
+        <h3 className="mt-8 text-center text-2xl font-extrabold">
+          Share. Connect. Charge.
+        </h3>
+
+        <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-6 text-slate-300">
+          Connect your charging station with EV drivers
+          looking for convenient charging options.
+        </p>
+
+        <div className="mt-8 grid grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
+            <div className="text-2xl font-bold text-green-400">01</div>
+            <p className="mt-1 text-xs text-slate-300">Register</p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
+            <div className="text-2xl font-bold text-green-400">02</div>
+            <p className="mt-1 text-xs text-slate-300">List Charger</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
 {/* OUR IMPACT SECTION */}
 <section className="bg-[#f7f9fc] px-6 pb-16 pt-8 lg:px-14">
@@ -363,7 +455,7 @@ export default function Home() {
 
     <div className="mt-8 flex flex-wrap justify-center gap-4">
       <a
-        href="/register"
+        href="/signup"
         className="rounded-full bg-lime-400 px-7 py-3 font-bold text-slate-950 transition hover:bg-lime-300"
       >
         Get Started →
@@ -407,10 +499,10 @@ export default function Home() {
     <div>
       <h3 className="font-bold text-green-400">For Providers</h3>
       <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
-        <a href="/register" className="hover:text-green-400">
+        <a href="/signup" className="hover:text-green-400">
           Become a Provider
         </a>
-        <a href="/login" className="hover:text-green-400">
+        <a href="/signin" className="hover:text-green-400">
           Provider Login
         </a>
       </div>
@@ -419,10 +511,10 @@ export default function Home() {
     <div>
       <h3 className="font-bold text-green-400">Get Started</h3>
       <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
-        <a href="/register" className="hover:text-green-400">
+        <a href="/signup" className="hover:text-green-400">
           Create Account
         </a>
-        <a href="/login" className="hover:text-green-400">
+        <a href="/signin" className="hover:text-green-400">
           Sign In
         </a>
       </div>
